@@ -1,1 +1,1 @@
-Welcome to the Aegisub-Motion wiki!
+I have no idea what I am doing and it feels pretty bad.
