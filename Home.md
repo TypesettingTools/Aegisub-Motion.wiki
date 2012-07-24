@@ -7,7 +7,7 @@
 
 ------
 
-### <a id="install">"Installing" the Script</a>
+## <span id="install">"Installing" the Script</span>
 #### Requirements
 1. [Aegisub Trunk][aegi] (binary snapshots available [here][aegbin]).
 2. Some piece of software that can do motion tracking. The recommended one is [Mocha Pro][mocha], but the important thing is just one that can output the [correct data format][tdata].
