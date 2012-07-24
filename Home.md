@@ -1,5 +1,5 @@
 ### Table of Contents ###
-1. "Installing" the Script
+1. ["Installing" the Script](#install)
 2. Configuration
 3. Trimming a Scene to be Motion Tracked
 4. Getting Tracking Data from Mocha
@@ -7,7 +7,7 @@
 
 ------
 
-### "Installing" the Script
+### <a id="install">"Installing" the Script</a>
 #### Requirements
 1. [Aegisub Trunk][aegi] (binary snapshots available [here][aegbin]).
 2. Some piece of software that can do motion tracking. The recommended one is [Mocha Pro][mocha], but the important thing is just one that can output the [correct data format][tdata].
@@ -17,7 +17,7 @@
   3. `git clone https://github.com/torque/Aegisub-Motion.git` (if you are doing this then I trust you know what you're doing).
 
 ##### Windows
-Save/move the script to `C:\Users\<username>\AppData\Roaming\Aegisub\automation\autoload\`. AppData is a hidden folder. If you don't know how to access hidden folders, it's not my job to each you. [Google is your friend][lmgtfy-winh].
+Save/move the script to `C:\Users\<username>\AppData\Roaming\Aegisub\automation\autoload\`. AppData is a hidden folder. If you don't know how to access hidden folders, it's not my job to teach you. [Google is your friend][lmgtfy-winh].
 
 ##### OS X
 Save/move the script to `~/Library/Application Support/Aegisub/automation/autoload/`. Note that `Library` is a hidden folder, and that you may need to create the `automation/autoload` folders yourself. If you don't know how to access hidden folders, it's not my job to teach you. [Google is your friend][lmgtfy-osxh].
