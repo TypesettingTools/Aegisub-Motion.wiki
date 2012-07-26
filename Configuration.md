@@ -16,6 +16,7 @@ TODO: prettify this.
 | Scale | Defines whether or not the line should be scaled. By default, it will insert floating point scale values into the lines, which VSfilter does not work with. A VSfilter compatability mode exists, and you will probably want to use it, as many people still use VSfilter as their subtitle renderer. | On |
 | Border | Defines whether or not border should be scaled with the line. Will not be applied if scale is not checked. | On |
 | Shadow | Defines whether or not shadow should be scaled with the line. Will not be applied if scale is not checked. | On |
+| Blur | Defines whether or not blur should be scaled with the line. Will not be applied if scale is not checked. Does not apply to the \be tag, as that does not support noninteger values. | On |
 | Rounding | Specifies the number of decimal places to which scale, border, and shadow data should be rounded. Its valid range is 0 to 5. | 2 |
 | Rotation | Defines whether or not rotation data should be applied to the selected lines. | Off |
 | Rounding | Specifies the number of decimal places to which rotation data should be rounded. Its valid range is 0 to 5. | 2 |
