@@ -1,8 +1,9 @@
 ### Table of Contents ###
 1. [Introduction](#intro)
 2. [How It Works](#options)
-3. [Table o' Knowledge](#table)
-4. [Next: Using Mocha][mocha]
+3. [Encoding Command Tokens](#tokens)
+4. [Table o' Knowledge](#table)
+5. [Next: Using Mocha][mocha]
 
 #### <span id="intro">Introduction</span>
 In order to facilitate the tracking process, Aegisub-Motion can trim and encode the section of video corresponding to the currently selected lineset. This allows for motion segments to be quickly and easily loaded into Mocha (or other motion tracking software) for processing.
@@ -17,7 +18,7 @@ This is all done via the encoding command, which is a config setting. The defaul
 "#{encbin}" --crf 16 --tune fastdecode -i 250 --fps 23.976 --sar 1:1 --index "#{prefix}#{index}.index"
 --seek #{startf} --frames #{lenf} -o "#{prefix}#{output}[#{startf}-#{endf}].mp4" "#{inpath}#{input}"
 ```
-As you can see above, the encoding command can use a set of predefined tokens, which hopefully allow it to be very flexible with different encoders.
+As you can see above, the encoding command can use a set of [predefined tokens](#tokens), which hopefully allow it to be very flexible with different encoders.
 
 #### <span id="tokens">Encoding Command Tokens</span>
 | Token Name | Description | Source |
@@ -40,12 +41,12 @@ An example of a more complex command (to give you an idea what is possible) is t
 ```
 echo FFVideoSource("#{inpath}#{input}",cachefile="#{prefix}#{index}.index").trim(#{startf},#{endf}).ConvertToRGB.ImageWriter("#{prefix}#{output}-[#{startf}-#{endf}]\\",type="png").ConvertToYV12 > "#{prefix}encode.avs"#{nl}
 mkdir "#{prefix}#{output}-[#{startf}-#{endf}]"#{nl}
-"#{encbin}" -o NUL "#{prefix}encode.avs"
-#{nl}del "#{prefix}encode.avs"
+"#{encbin}" -o NUL "#{prefix}encode.avs"#{nl}
+del "#{prefix}encode.avs"
 ```
 This command writes a 1-line avisynth script to a file, makes the directory for the image sequence to go in, generates the image sequence by running the avisynth script on the command line via avs2yuv, and then deletes the avisynth script it created.
 
-#### <span id="table">Yet Another Dense Cluster of Information</span>
+#### <span id="table">Settings That Affect Trim Behavior</span>
 | Title | Description | Default |
 |:-:|:--|:-:|
 | Encoder Binary | The full path to whatever encoder binary you want the trimmed video to be encoded with. | ` ` |
