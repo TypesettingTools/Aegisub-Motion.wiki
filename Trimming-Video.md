@@ -2,7 +2,7 @@
 1. [Introduction](#intro)
 2. [How It Works](#options)
 3. [Table o' Knowledge](#table)
-4. Using Mocha
+4. [Next: Using Mocha][mocha]
 
 #### <span id="intro">Introduction</span>
 In order to facilitate the tracking process, Aegisub-Motion can trim and encode the section of video corresponding to the currently selected lineset. This allows for motion segments to be quickly and easily loaded into Mocha (or other motion tracking software) for processing.
@@ -52,5 +52,7 @@ This command writes a 1-line avisynth script to a file, makes the directory for 
 | Encoder | The name of the encoder preset to use. Should be set to `Custom` with the `Config` macro if you change it away from one of the actual presets. | `x264` |
 | Prefix | This is the text box that the data is put in. It will accept either the path to a file or the raw data itself. By default, if the text on the clipboard contains the expected header, it will be copied in automatically when the interface runs. This feature can be disabled. | `?video` |
 | Trim GUI | This sets whether or not to show a simple dialogue before running the encoding command for the [`Trim`][trim] macro. Generally, this can be safely disabled to save some time when trimming scenes. | On |
+
+### Next: [Using Mocha][mocha] ###
 
 [mocha]: Using-Mocha

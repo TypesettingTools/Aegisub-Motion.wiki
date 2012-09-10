@@ -46,5 +46,7 @@ _This is a big reference table for every config option. It's huge and poorly org
 | Relative | Aegisub-Motion supports tracking lines of different lengths simultaneously. This option defines whether each line's start frame should be relative to its own start (or end) time (on) or if it should be relative to the start time of all selected lines (off). Its default is on, as this replicates the old behavior (when the option was named ``reverse''). | On |
 | VSfilter | VSfilter does not support floating point values to be set for `\fsc(xy)`. This option works around this issue by using staged transforms to represent intermediate scales, and is probably desired for normal usage. Be warned that it increases the amount of computation required by the subtitle renderer, though. | On |
 
+### Next: [Trimming a Scene][trim] ###
+
 [trim]: Trimming-Video
 [apply]: Applying-Data
