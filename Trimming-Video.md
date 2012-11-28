@@ -25,7 +25,7 @@ As you can see above, the encoding command can use a set of [predefined tokens](
 |:-:|:--|:-:|
 | `encbin` | The full path to the encoder binary, as set in the config | `global.encbin` |
 | `input` | The filename of the video currently open in Aegisub. | script header |
-| `inpath` | The full path to the directory containing the currently open video file. | `aegisub.decode_path` |
+| `inpath` | The full path to the directory containing the currently open video file. | `?video` |
 | `prefix` | The path defined as your prefix in the config. | `global.prefix` |
 | `index` | The filename of the video currently open in Aegisub, but with the extension stripped (intended to be used for FFMS2's index file). | `input` |
 | `output` | A convenient alias of `index` (intended to be used for the output filename). | `index` |
