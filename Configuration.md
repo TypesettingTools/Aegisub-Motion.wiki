@@ -44,7 +44,6 @@ _This is a big reference table for every config option. It's huge and poorly org
 | Write Config | If this is set, the current configuration will be written to the config file when the macro is run. This is useful for quickly changing options without having to run the config macro. | Off |
 | Start Frame | Aegisub-Motion supports applying tracking data from an arbitrary start frame within the frame range of the tracked data. Negative values count from the end so a value of -1 corresponds to the last frame, -2 corresponds to the second to last frame, and so on. Its valid range is from `-length` to `length`, where `length` is the length of the selected set of lines in frames. 0 has the same result as 1--it corresponds to the first frame. | 1 |
 | Relative | Aegisub-Motion supports tracking lines of different lengths simultaneously. This option defines whether each line's start frame should be relative to its own start (or end) time (on) or if it should be relative to the start time of all selected lines (off). Its default is on, as this replicates the old behavior (when the option was named ``reverse''). | On |
-| VSfilter | VSfilter does not support floating point values to be set for `\fsc(xy)`. This option works around this issue by using staged transforms to represent intermediate scales, and is probably desired for normal usage. Be warned that it increases the amount of computation required by the subtitle renderer, though. | On |
 
 ### Next: [Trimming a Scene][trim] ###
 
