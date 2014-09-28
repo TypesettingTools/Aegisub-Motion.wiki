@@ -1,44 +1,65 @@
 ### Table of Contents ###
-1. [Requirements](#req)
-2. [Installation](#inst)
-5. [Next: Configuration][conf]
+1. [Requirements](#requirements)
+1. [Installation Instructions](#installation-instructions)
+1. [Next: Trimming the Video][trimming-video]
 
-#### <span id="req">Requirements</span>
-- [Aegisub Trunk][aegi] (binary snapshots available [here][aegbin]).
-- Some piece of software that can do motion tracking. The recommended one is [Mocha Pro][mocha], but the important thing is just one that can output the correct data format (_todo: add link to list of accepted data formats_).
-    - Mocha Pro depends on QuickTime (QuickTime Lite works as well) to decode many of its supported video formats. It can handle image sequences on its own, though, so quicktime is optional.
-- [The script itself][duh]. Note that there are multiple ways to download the script:
-    - You can simply use your browser to save [the raw version][raw] (note: some browsers like to inject html tags at the top of text documents when you save them. If the script fails to load, you should check to make sure it doesn't have any).
-    - Download the entire repository as [a zipball][zip].
-    - `git clone https://github.com/torque/Aegisub-Motion.git`
+### Requirements
 
-#### <span id="inst">Installation</span>
-You should place Aegisub-Motion.lua in the appropriate folder for your operating system.
+- [Aegisub 3.2.x][aegisub] or any future release that doesn't break
+  everything.
+- Motion tracking software, such as [Blender][blender] or [Mocha Pro][mochapro].
+- Too much goddamn free time.
 
-| OS | Install Path | Notes |
-|:--:|:-------------|:------|
-| Windows | `C:\Users\<username>\AppData\Roaming\Aegisub\automation\autoload\` | `AppData` is a [hidden folder][lmgtfy-winh]. |
-| OS X | `/Users/<username>/Library/Application Support/Aegisub/automation/autoload/` | `Library` is a [hidden folder][lmgtfy-osxh] |
-| Linux | `/home/<username>/.aegisub/automation/autoload/` | `.aegisub` is a hidden folder |
+Additionally, the `Trim` and `Trim Each` macros require an encoder:
 
-Additionally, you may have to create the `automation/autoload` folders manually.
+- By default, `x264` is used. Windows builds are available [here][tmod].
+  If you are building x264 yourself, make sure it is at least compiled
+  with FFMS2 support.
+- Or, optionally:
+  - `ffmpeg`.
+  - `vapoursynth` or `avisynth` with FFMS2.
 
-Once installed, Aegisub-Motion provides 3 macros for usage:
-- [`Motion Data - Apply`][apply]
-- [`Motion Data - Config`][conf]
-- [`Motion Data - Trim`][trim]
+### Installation Instructions
 
-### Next: [Configuring Aegisub-Motion][conf] ###
+To get started, [download the latest release][releases].
 
-[conf]: Configuration
-[aegi]: http://www.aegisub.org/
-[aegbin]: http://plorkyeran.com/aegisub/
-[mocha]: http://www.imagineersystems.com/products/mochapro
-[tdata]: todo://hyperlink
-[duh]: https://github.com/torque/Aegisub-Motion
-[raw]: https://raw.github.com/torque/Aegisub-Motion/master/Aegisub-Motion.lua
-[zip]: https://github.com/torque/Aegisub-Motion/zipball/master
-[lmgtfy-winh]: http://lmgtfy.com/?q=show+hidden+files+in+windows
-[lmgtfy-osxh]: http://lmgtfy.com/?q=os+x+show+hidden+folders+in+finder
-[apply]: Applying-Data
-[trim]: Trimming-Video
+#### Windows (Installed Aegisub)
+
+1. Open `%appdata%\Aegisub`. You can do this by opening an explorer
+   window and typing it in the breadcrumb.
+1. In the folder you just opened, verify that there is an `automation`
+   directory. If there is not, create it.
+1. If you just created an `automation` directory, copy the `autoload` and
+   `include` folders from this zip to the directory you just created.
+1. If the `autoload` and `include` folders already exist, copy their
+   contents in the zip into the those folders.
+
+#### Windows (Portable Aegisub)
+
+1. Find your Aegisub folder. In it should be an `automation` folder.
+1. In the `automation` folder, copy the contents of the zip's `autoload`
+   and `include` folders into the respective folders in your
+   `Aegisub/automation` folder.
+
+#### OS X
+
+1. In a Finder window, press `cmd+shift+g`, and enter
+   `~/Library/Application Support/Aegisub/` into the dropdown window.
+1. In the folder you just opened, verify that there is an `automation`
+   directory. If there is not, create it.
+1. If you just created an `automation` directory, copy the `autoload`
+   and `include` folders from this zip to the directory you just created.
+1. If the `autoload` and `include` folders already exist, copy their
+   contents in the zip into the those folders.
+
+#### Linux
+
+1. Copy the files into `~/.aegisub/automation`. You may need to create
+   this directory.
+
+[blender]: http://www.blender.org/
+[mochapro]: http://www.imagineersystems.com/products/mocha-pro/
+[aegisub]: http://aegisub.org
+[tmod]: http://tmod.nmm-hd.org/x264/
+[releases]: ../releases
+[trimming-video]: Trimming-Video
