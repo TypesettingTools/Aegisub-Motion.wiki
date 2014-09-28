@@ -1,59 +1,97 @@
 ### Table of Contents ###
-1. [Introduction](#intro)
-2. [How It Works](#options)
-3. [Encoding Command Tokens](#tokens)
-4. [Table o' Knowledge](#table)
-5. [Next: Using Mocha][mocha]
+1. [Introduction](#introduction)
+1. [`Trim` vs. `Trim Each`](#trim-vs-trim-each)
+1. [Running the Macro](#running-the-trim-or-trim-each-macro)
+1. [See Also](#see-also)
+1. [Next: Applying the Tracking Data][applying-data]
 
-#### <span id="intro">Introduction</span>
-In order to facilitate the tracking process, Aegisub-Motion can trim and encode the section of video corresponding to the currently selected lineset. This allows for motion segments to be quickly and easily loaded into Mocha (or other motion tracking software) for processing.
+### Introduction
 
-#### <span id="options">Read All About It</span>
-There are a few settings that are used by the trim function. A full list is provided in the [table below](#table). This section will cover how they are used, and how the trim function in general works.
+In order to facilitate the process of importing small, manageable
+sections of video into your motion tracking software of choice,
+Aegisub-Motion provides a way to automatically trim and encode the video
+that is currently loaded in Aegisub.
 
-The way the encoding function works is that it writes a formatted batch file/shell script to the disk and then executes said script. The script is run and deletes itself, generating the trimmed video.
+Aegisub-Motion 1.0.0 ships with two separate trimming macros. They are
+called `Trim` and `Trim Each`.
 
-This is all done via the encoding command, which is a config setting. The default uses x264 and looks like this (albeit without the linebreak, which is there for formatting purposes):
+In order to be able to use either of these macros, there must be a video
+loaded in Aegisub, and at least one line must be selected in the
+subtitles grid.
+
+If you are familiar with the older, pre-1.0.0 releases of
+Aegisub-Motion, `Trim` has the same behavior that the old `Trim`
+macro had.
+
+### `Trim` vs. `Trim Each`
+
+The difference between `Trim` and `Trim Each` lies in how they calculate
+where to trim the video.
+
+`Trim` looks at all of the selected lines and joins them into one group,
+setting the start time of that group to the start of the earliest line
+and the end time to the end of the latest line. This group is then used
+to generate a single video clip.
+
+`Trim Each` looks at each individual line in the selection and creates a
+trim for each unique start and end combination.
+
+#### An Example
+
+Say you have a script with lines with the following times:
 ```
-"#{encbin}" --crf 16 --tune fastdecode -i 250 --fps 23.976 --sar 1:1 --index "#{prefix}#{index}.index"
---seek #{startf} --frames #{lenf} -o "#{prefix}#{output}[#{startf}-#{endf}].mp4" "#{inpath}#{input}"
+1. Start: 0:00:00.23 End: 0:00:01.60
+2. Start: 0:00:00.35 End: 0:00:00.77
+3. Start: 0:00:00.43 End: 0:00:00.98
+4. Start: 0:00:01.14 End: 0:00:01.39
 ```
-As you can see above, the encoding command can use a set of [predefined tokens](#tokens), which hopefully allow it to be very flexible with different encoders.
 
-#### <span id="tokens">Encoding Command Tokens</span>
-| Token Name | Description | Source |
-|:-:|:--|:-:|
-| `encbin` | The full path to the encoder binary, as set in the config | `global.encbin` |
-| `input` | The filename of the video currently open in Aegisub. | script header |
-| `inpath` | The full path to the directory containing the currently open video file. | `?video` |
-| `prefix` | The path defined as your prefix in the config. | `global.prefix` |
-| `index` | The filename of the video currently open in Aegisub, but with the extension stripped (intended to be used for FFMS2's index file). | `input` |
-| `output` | A convenient alias of `index` (intended to be used for the output filename). | `index` |
-| `startf` | The start frame of the selected video segment. | line times |
-| `endf` | The end frame of the selected video segment. | line times |
-| `lenf` | The length of the selected video segement, in frames. | `endf-startf` |
-| `startt` | The start time of the selected video segment, in seconds. | `startf` |
-| `endt` | The end time of the selected video segment, in seconds. | `endf` |
-| `lent` | The length of the selected video segment, in seconds. | `endt-startt` |
-| `nl` | An alias for `\n`, a linebreak, necessary for compatibility with the simplistic config format. | `\n` |
+If you select all of the lines:
 
-An example of a more complex command (to give you an idea what is possible) is the default avs2yuv command, which uses avisynth to generate an image sequence to load into Mocha (if, for example, you don't want to install quicktime):
-```
-echo FFVideoSource("#{inpath}#{input}",cachefile="#{prefix}#{index}.index").trim(#{startf},#{endf}).ConvertToRGB.ImageWriter("#{prefix}#{output}-[#{startf}-#{endf}]\\",type="png").ConvertToYV12 > "#{prefix}encode.avs"#{nl}
-mkdir "#{prefix}#{output}-[#{startf}-#{endf}]"#{nl}
-"#{encbin}" -o NUL "#{prefix}encode.avs"#{nl}
-del "#{prefix}encode.avs"
-```
-This command writes a 1-line avisynth script to a file, makes the directory for the image sequence to go in, generates the image sequence by running the avisynth script on the command line via avs2yuv, and then deletes the avisynth script it created.
+- `Trim` will create one video clip with times: 0.23–1.60
+- `Trim Each` will create four video clips with times: 0.23–1.60, 0.35–0.77, 0.43–0.98, and 1.14–1.39.
 
-#### <span id="table">Settings That Affect Trim Behavior</span>
-| Title | Description | Default |
-|:-:|:--|:-:|
-| Encoder Binary | The full path to whatever encoder binary you want the trimmed video to be encoded with. | ` ` |
-| Encoder | The name of the encoder preset to use. Should be set to `Custom` with the `Config` macro if you change it away from one of the actual presets. | `x264` |
-| Prefix | This is the text box that the data is put in. It will accept either the path to a file or the raw data itself. By default, if the text on the clipboard contains the expected header, it will be copied in automatically when the interface runs. This feature can be disabled. | `?video` |
-| Trim GUI | This sets whether or not to show a simple dialogue before running the encoding command for the [`Trim`][trim] macro. Generally, this can be safely disabled to save some time when trimming scenes. | On |
+If you select lines 2 and 4:
 
-### Next: [Using Mocha][mocha] ###
+- `Trim` will create one video clip with times: 0.35–1.39
+- `Trim Each` will create two video clips with times: 0.35–0.77 and 1.14–1.39
 
-[mocha]: Using-Mocha
+As is now hopefully clear, `Trim Each` is useful for creating clips for
+several different signs at the same time, whereas `Trim` is useful for
+creating a single clip from lines that don't necessarily overlap.
+
+The way `Trim` calculates the start and end time of the clip is
+identical to the way the main `Apply` macro does it, which should
+guarantee that the trimmed video will match for a given selection.
+
+### Running the `Trim` or `Trim Each` Macro
+
+The first time you run either of the trim macros, you will probably see
+the window below pop up:
+
+![window](images/trim-configuration.png)
+
+This window appears when Aegisub-Motion detects you haven't configured
+your encoding binary.
+
+New users are recommended to use the defaults and enter the location of
+an x264 binary on their computer. The highlighted box in the image above
+needs to have the path to a valid encoding binary placed in it. x264
+binaries can be downloaded from [here][tmod].
+
+If you want to learn more about the other settings in this window, there
+is [an entire page][trimconf] that discusses the options available by the `Trim
+Configuration` macro in depth.
+
+__Note:__ If you are using Mocha and the x264 preset, you must install
+either QuickTime or QuickTime Lite on your system. Otherwise, Mocha will
+be unable to decode the video.
+
+### See Also:
+- [Trim Configuration][trimconf]
+
+### Next: [Applying the Tracking Data][applying-data] ###
+
+[tmod]: http://tmod.nmm-hd.org/x264/
+[applying-data]: Applying-Data
+[trimconf]: Trim-Configuration
