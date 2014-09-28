@@ -16,7 +16,7 @@ motion tracking software to create motion data.
 3. [Applying the Data](wiki/Applying-Data)
 
 ### Additional Information
-1. [Trim Configuration]()
+1. [Trim Configuration](Trim-Configuration)
 2. [Reverting Tracked Lines]()
 3. [Recommended Practices]()
 
