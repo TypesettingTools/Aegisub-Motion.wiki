@@ -1,10 +1,21 @@
-### Table of Contents ###
-1. ["Installation"](wiki/Installation)
-2. [Configuration](wiki/Configuration)
-3. [Trimming a Scene to be Motion Tracked](wiki/Trimming-Video)
-4. Using Mocha
-5. Applying the Data
+### Introduction
 
-======
+[Aegisub][aegisub] is a program for creating styled subtitles.
+Aegisub-Motion is a plug-in for Aegisub that allows users to quickly and
+effectively apply motion tracking data to their subtitles. Motion
+tracking data can be created by video processing software such as
+[Blender] or [Mocha Pro].
 
-### THIS IS A GOOD PLACE TO PUT THINGS ###
+This guide is a complete overview of the features included in
+Aegisub-Motion v1.0.0. It does not cover how to use Mocha or other
+motion tracking software to create motion data.
+
+### Primary Documentation
+1. [Installation](wiki/Installation)
+2. [Trimming a Scene to be Motion Tracked](wiki/Trimming-Video)
+3. [Applying the Data](wiki/Applying-Data)
+
+### Additional Information
+1. [Trim Configuration]()
+2. [Reverting Tracked Lines]()
+3. [Recommended Practices]()
