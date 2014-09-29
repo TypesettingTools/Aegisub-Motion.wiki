@@ -1,14 +1,33 @@
 ### Table of Contents
 1. [Introduction](#introduction)
 1. [Preparing to Run `Apply`](#preparing-to-run-apply)
-  1. [An Example](#an-example)
+   1. [An Example](#an-example)
 1. [The Main Window](#the-main-window)
-  1. [The Data Box](#the-data-box)
-  1. [Positioning](#positioning)
-    1. [`x` and `y`](#x-and-y)
-    1. [`Origin`](#origin)
-    1. [`Absolute`](#absolute)
-    1. [Rounding](#rounding)
+   1. [The Data Box](#the-data-box)
+   1. [Positioning](#positioning)
+      1. [`x` and `y`](#x-and-y)
+      1. [`Origin`](#origin)
+      1. [`Absolute`](#absolute)
+      1. [Rounding](#rounding)
+   1. [Scaling](#scaling)
+      1. [`Scale`](#scale)
+      1. [`Border`](#border)
+      1. [`Shadow`](#shadow)
+      1. [`Blur`](#blur)
+      1. [Rounding](#rounding-1)
+   1. [Rotation](#rotation)
+      1. [`Rotation`](#rotation-1)
+      1. [Rounding](#rounding-2)
+   1. [Clips and Transforms](#clips-and-transforms)
+      1. [`Rect Clip`](#rect-clip)
+      1. [`Vect Clip`](#vect-clip)
+      1. [`Interp. transforms`](#interp-transforms)
+   1. [Selection-Wide Settings](#selection-wide-settings)
+      1. [`Write config`](#write-config)
+      1. [`Relative`](#relative)
+      1. [Start Frame](#start-frame)
+      1. [`Clip Only`](#clip-only)
+      1. [`Linear`](#linear)
 1. [The Clip Window](#the-clip-window)
 1. [See Also](#see-also)
 
@@ -138,7 +157,125 @@ it moves.
 
 #### Rounding
 
-The big box containing the number at the left of the row controls how
+The big box containing the number at the right of the row controls how
 many decimal places the output values are rounded to. Due to the low
 precision of the subtitle renderers, this should never need to go higher
 than 2. However, the range is variable from 0–5.
+
+This rounding box affects the output of `\pos`, `\org`, `\clip` and
+`\iclip`.
+
+### Scaling
+![Scaling](images/row-2.png)
+
+#### `Scale`
+
+Specifies if the scale information from the tracking data should be
+applied to the selected lines. If enabled, the width and height of the
+output lines will be affected.
+
+Any line that is missing either `\fscx` or `\fscy` tags will have them
+inserted at the beginning of the line using the values from the line's
+style.
+
+Multiple different `\fscx` and `\fscy` tags may be present in a single
+line.
+
+Note that because Mocha Pro does not track x- and y-scale of the line
+separately, there is no option to apply x and y scaling separately.
+
+#### `Border`
+
+Specifies if the scale information from the tracking data should be
+applied to the outline of the selected lines.
+
+Any line that is missing the `\bord` tag will have it inserted at the
+beginning of the line using values from the line's style, unless the
+style's value is 0. Because scaling is applied multiplicatively, an
+outline of 0 will always remain 0.
+
+`\xbord` and `\ybord` will also be processed.
+
+__Note:__ this option will do nothing if `Scale` is disabled.
+
+#### `Shadow`
+
+Specifies if the scale information from the tracking data should be
+applied to the shadow of the selected lines.
+
+Any line that is missing the `\shad` tag will have it inserted at the
+beginning of the line using values from the line's style, unless the
+style's value is 0. Because scaling is applied multiplicatively, a
+shadow of 0 will always remain 0.
+
+`\xshad` and `\yshad` will also be processed.
+
+__Note:__ this option will do nothing if `Scale` is disabled.
+
+#### `Blur`
+
+Specifies if the scale information from the tracking data should be
+applied to the blur of the selected lines.
+
+Due to layout constraints, the `Blur` checkbox is in the row below the
+rest of the scaling options.
+
+If a line does not contain the `\blur` tag, nothing will happen to it.
+`\be` is not used, because it only supports integer values and is
+generally a lot less useful than `\blur` anyway.
+
+__Note:__ while this function uses the exact same mathematics as the
+other scaling functions, there have been reports that blur does not
+visually scale linearly, so the results may not look quite correct.
+
+#### Rounding
+
+Due to the low precision of the subtitle renderers, this should never
+need to go higher than 2. However, the range is variable from 0–5.
+
+This rounding box affects the output of `\fscx`, `\fscy`, `\bord`,
+`\xbord`, `\ybord`, `\shad`, `\xshad`, `\yshad`, and `\blur`.
+
+### Rotation
+![Rotation](images/row-3.png)
+
+#### `Rotation`
+
+Specifies if the rotation information from the tracking data should be
+applied to the rotation of the selected lines.
+
+Any line missing the `\frz` tag will have it inserted at the beginning
+of the line using the value from the line's style.
+
+__Note:__ does _not_ work properly with `Origin` currently.
+
+#### Rounding
+
+Like the position and scaling options, two decimal places of accuracy
+for rotation should be plenty in most cases. However, if the origin of
+rotation is sufficiently far away, more decimal places of accuracy may
+make a difference. As with the others, the range is variable from 0–5.
+
+### Clips and Transforms
+![Row](images/row-4.png)
+
+#### `Rect Clip`
+
+#### `Vect Clip`
+
+#### `Interp. transforms`
+
+### Selection-Wide Settings
+![Row](images/row-5.png)
+
+![Row](images/row-6.png)
+
+#### `Write config`
+
+#### `Relative`
+
+#### Start Frame
+
+#### `Clip Only`
+
+#### `Linear`
