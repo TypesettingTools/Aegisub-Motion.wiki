@@ -122,4 +122,8 @@ ffmpeg:
 
 `'"#{encbin}" -ss #{startt} -sn -i "#{inpath}/#{input}" -vframes #{lenf} "#{prefix}/#{output}[#{startf}-#{endf}]-%05d.jpg"'`
 
+**Note (20-02-2019)**
+
+The above example for the _ffmpeg_ command will fail (on Windows). Removing the single quotes resolves the issue.
+
 [pathspec]: http://docs.aegisub.org/3.2/Aegisub_path_specifiers/
